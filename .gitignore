@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Export artifacts (regenerated)
+exports/pdf/*.pdf
+exports/html/*.html
+exports/md/*.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/settings.json
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Keep directory structure
+!**/.gitkeep

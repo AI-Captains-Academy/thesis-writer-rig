@@ -1,0 +1,159 @@
+{
+  "$schema": "https://example.com/schemas/ai-harness.v1.json",
+  "version": "1.0.0",
+  "description": "Thesis Research Harness - Unified capability definitions for multi-agent academic research",
+
+  "projectTypes": {
+    "thesis": {
+      "format": "markdown",
+      "mainFile": "thesis-*.md",
+      "plugin": "journal-apa"
+    }
+  },
+
+  "capabilities": {
+    "research": {
+      "literature": true,
+      "factCheck": true,
+      "sourceVerification": true,
+      "description": "Gather and verify academic sources"
+    },
+    "writing": {
+      "section": true,
+      "abstract": true,
+      "revision": true,
+      "description": "Create and modify thesis content"
+    },
+    "analysis": {
+      "argument": true,
+      "structure": true,
+      "logic": true,
+      "description": "Analyze argument elements and logical flow"
+    },
+    "validation": {
+      "citations": true,
+      "format": true,
+      "spelling": true,
+      "academicIntegrity": true,
+      "description": "Validate citations, format, and integrity"
+    },
+    "export": {
+      "formats": ["pdf", "html", "md"],
+      "description": "Export to standard academic formats"
+    },
+    "publication": {
+      "venueMatching": true,
+      "submissionPrep": true,
+      "description": "Find matching publications and prepare submissions"
+    }
+  },
+
+  "agents": [
+    {
+      "id": "topic-analyst",
+      "role": "Break down subjects into research questions and subtopics",
+      "capabilities": ["analysis", "decomposition", "question-formulation"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "thesis-architect",
+      "role": "Define and validate argument structure",
+      "capabilities": ["structure", "argument", "thesis-statement"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "academic-writer",
+      "role": "Craft thesis prose in scholarly academic voice",
+      "capabilities": ["writing", "voice", "synthesis"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "section-writer",
+      "role": "Draft individual thesis sections with evidence integration",
+      "capabilities": ["writing", "section", "evidence-integration"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "citation-manager",
+      "role": "Manage bibliography, citations, and annotations",
+      "capabilities": ["citations", "bibliography", "annotation"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "argument-editor",
+      "role": "Track logical consistency and argument flow",
+      "capabilities": ["logic", "consistency", "flow"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "format-supervisor",
+      "role": "Verify citation format and document standards",
+      "capabilities": ["format", "citations", "standards"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "academic-reviewer",
+      "role": "Ensure academic integrity and rigor",
+      "capabilities": ["integrity", "rigor", "source-verification"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "literature-researcher",
+      "role": "Find and verify academic sources",
+      "capabilities": ["research", "fact-checking", "source-gathering"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "publication-coordinator",
+      "role": "Match publications and prepare submissions",
+      "capabilities": ["venue-matching", "submission", "export"],
+      "projectTypes": ["thesis"]
+    },
+    {
+      "id": "project-coordinator",
+      "role": "Initialize projects and coordinate tasks",
+      "capabilities": ["coordination", "workflow", "tracking"],
+      "projectTypes": ["thesis"]
+    }
+  ],
+
+  "commands": {
+    "prefix": "/",
+    "common": [
+      {"name": "help", "description": "Show available commands"},
+      {"name": "status", "description": "Show project status"}
+    ],
+    "thesis": [
+      {"name": "start-thesis", "args": "[subject]", "description": "Set up a new thesis project"},
+      {"name": "research-topic", "args": "[subject]", "description": "Begin deep research on a subject"},
+      {"name": "research-symposium", "args": null, "description": "Convene multi-agent research planning session"},
+      {"name": "research-question", "args": null, "description": "Refine the central research question"},
+      {"name": "new-section", "args": "[title]", "description": "Add a new thesis section"},
+      {"name": "add-source", "args": "[citation]", "description": "Add a reference source"},
+      {"name": "abstract", "args": null, "description": "Generate or refine the abstract"},
+      {"name": "analyze-argument", "args": null, "description": "Analyze argument structure"},
+      {"name": "check-argument", "args": null, "description": "Check logical consistency"},
+      {"name": "check-citations", "args": null, "description": "Validate citation format"},
+      {"name": "section-list", "args": null, "description": "List all sections"},
+      {"name": "word-count", "args": null, "description": "Current word/page count"},
+      {"name": "find-publications", "args": null, "description": "Find matching academic publications"},
+      {"name": "export-pdf", "args": null, "description": "Generate PDF"},
+      {"name": "export-html", "args": null, "description": "Generate HTML preview"},
+      {"name": "export-all", "args": null, "description": "Generate all formats"},
+      {"name": "stuck", "args": null, "description": "Get help when blocked"}
+    ]
+  },
+
+  "resources": {
+    "templates": "templates/",
+    "patterns": ".claude/resources/patterns/",
+    "references": "references/",
+    "research": "research/",
+    "exports": "exports/"
+  },
+
+  "validation": {
+    "preCommit": ["lint:md", "lint:spell"],
+    "prePush": ["validate"]
+  }
+}

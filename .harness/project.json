@@ -1,0 +1,46 @@
+{
+  "$schema": "https://example.com/schemas/project.v1.json",
+  "projectType": "thesis",
+  "name": "thesis-project",
+  "version": "1.0.0",
+  "settings": {
+    "citationStyle": "apa",
+    "targetLength": "5-10 pages",
+    "academicLevel": "college",
+    "language": "en"
+  },
+  "template": {
+    "upstream": "https://github.com/example/thesis-research-harness",
+    "version": "1.0.0",
+    "lastSync": null
+  },
+  "plugins": {
+    "installed": [],
+    "precedence": [],
+    "optional": [
+      {
+        "name": "journal-apa",
+        "source": "github.com/example/journal-plugins/apa",
+        "when": "thesis"
+      },
+      {
+        "name": "journal-mla",
+        "source": "github.com/example/journal-plugins/mla",
+        "when": "thesis"
+      }
+    ]
+  },
+  "protectedPaths": [
+    "thesis-*.md",
+    "research/**",
+    "references/**",
+    "docs/**",
+    "README.md"
+  ],
+  "syncPaths": [
+    ".claude/**",
+    "templates/**",
+    ".harness/**",
+    "scripts/**"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "thesis-research-harness",
+  "version": "1.0.0",
+  "description": "Multi-agent harness for academic research, thesis writing, and publication matching",
+  "license": "MIT",
+  "scripts": {
+    "validate": "npm run lint:md && npm run lint:spell",
+    "validate:citations": "echo 'Citation validation - run /check-citations in Claude Code'",
+    "lint:md": "markdownlint '**/*.md' '#node_modules' '#.git'",
+    "lint:spell": "cspell '**/*.md' '#node_modules' '#.git'"
+  },
+  "devDependencies": {
+    "markdownlint-cli": "^0.40.0",
+    "cspell": "^8.0.0"
+  }
+}
