@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-> **Thesis Research Harness** — a multi-agent system for academic research, thesis writing, and publication matching.
+> **Thesis Writer** — a multi-agent system for academic research, thesis writing, and publication matching.
 
 This file provides guidance to Claude Code when working with this academic research project.
 
 ## Project Overview
 
-This is a **Thesis Research Harness** project. Check `.harness/project.json` for the project configuration. The harness researches a subject, writes a college-level thesis (5-10 pages), and finds similar academic publications for submission.
+This is a **Thesis Writer** project. Check `.harness/project.json` for the project configuration. The harness researches a subject, writes a college-level thesis (5-10 pages), and finds similar academic publications for submission.
 
 ## Multi-Agent Harness
 
@@ -26,7 +26,6 @@ The tools are infrastructure for agents, not interface for humans.
 - **Agents**: `.claude/agents/` - 11 specialized agent profiles
 - **Commands**: `.claude/commands/` - Slash command definitions
 - **Skills**: `.claude/skills/` - Knowledge base modules
-- **Hooks**: `.claude/hooks/` - Hook configurations
 
 ### Agent Invocation
 ```
@@ -50,6 +49,8 @@ See `.harness/schema.json` for full capability definitions.
 ---
 
 ## Commands
+
+If no `thesis-*.md` file exists in the project root yet and the command is not `/start-thesis`, say "Run /start-thesis first" and stop.
 
 ### Workflow
 ```
@@ -133,6 +134,7 @@ See `.harness/schema.json` for full capability definitions.
 
 ```
 thesis-[slug].md             Main thesis document
+research-direction.md        Thesis direction from /research-symposium
 research/                    Research notes, source materials
   ├── briefs/                Research briefs per topic
   └── notes/                 Working notes
@@ -142,7 +144,7 @@ exports/                     Generated outputs
   ├── pdf/
   ├── html/
   └── md/
-templates/                   Outline, abstract, brief templates
+templates/                   Outline and brief templates
 docs/                        Project documentation
 .harness/                    Project configuration
   ├── project.json           Type, settings
@@ -153,15 +155,13 @@ docs/                        Project documentation
 
 ## Validation
 
-Run validation before finalizing:
+Optional. These checks need Node.js and `npm install` first:
 ```bash
 npm run validate              # Full validation
 npm run validate:citations    # Citation format check
 npm run lint:md               # Markdown linting
 npm run lint:spell            # Spell check
 ```
-
-Pre-commit hooks run automatically on staged files.
 
 ---
 
@@ -197,25 +197,8 @@ revision(argument): strengthen evidence in section 3
 
 ---
 
-## Optional: Publication Plugins
+## Publication Matching
 
-**The base harness is complete.** All 11 agents, 8 skills, and 16 commands work out of the box. You can start researching immediately with `/start-thesis`.
-
-For enhanced workflows (journal-specific formatting, conference submission), you can optionally install plugins:
-
-```bash
-# Journal formatting plugins (future)
-/plugin install journal-apa@github.com/example/journal-plugins/apa
-```
-
----
-
-## Publication Integration
-
-This project integrates with academic databases via the Publication Coordinator:
-- **arXiv**: Pre-print server matching
-- **Google Scholar**: Citation and venue discovery
-- **Semantic Scholar**: Topic-based publication matching
-- **Crossref**: DOI and metadata verification
+The Publication Coordinator finds venues by searching the web with Claude Code's WebSearch and WebFetch tools. This project has no direct connection to arXiv, Google Scholar, Semantic Scholar, Crossref, or any other academic database.
 
 See the Publication Coordinator agent for details on publication matching.

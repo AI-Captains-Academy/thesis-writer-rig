@@ -4,39 +4,35 @@
 
 ## Prerequisites
 
-- [Claude Code](https://claude.com/pricing) installed and configured
-- Git installed
+- [Claude Code](https://code.claude.com/docs/en/setup) installed and configured
+- [Git](https://git-scm.com/downloads), to copy the harness
 - A text editor (VS Code recommended)
-- Pandoc installed (for PDF/HTML export) — [install guide](https://pandoc.org/installing.html)
+- For PDF and HTML export only: [Pandoc](https://pandoc.org/installing.html). PDF export also needs a LaTeX engine with `xelatex`.
 
 ## Setup
 
 ### 1. Get the Template
 
 ```bash
-git clone https://github.com/example/thesis-research-harness.git my-thesis
-cd my-thesis
+git clone https://github.com/AI-Captains-Academy/thesis-writer-rig.git
+cd thesis-writer-rig
 ```
 
-### 2. Install Dependencies
-
-```bash
-npm install
-```
-
-### 3. Start Claude Code
+### 2. Start Claude Code
 
 ```bash
 claude
 ```
 
-### 4. Start Your Thesis
+### 3. Start Your Thesis
+
+Inside Claude Code, type:
 
 ```
 /start-thesis The impact of social media on adolescent cognitive development
 ```
 
-Your AI team is now active. All 11 agents, 8 skills, and 16 commands work out of the box.
+Your AI team is now active. All 11 agents, 8 skills, and 17 commands work out of the box.
 
 ## The Workflow
 
@@ -64,7 +60,7 @@ The Literature Researcher agent finds and evaluates academic sources.
 /new-section Literature Review
 /new-section [Body Section 1]
 ```
-The Section Writer drafts each section with evidence integration.
+`/new-section` adds the heading and a section brief with suggested sources. It does not write the section. To get a draft, ask in plain words, for example: "draft this section".
 
 ### Step 5: Check Quality
 ```
@@ -91,6 +87,16 @@ Generates a formatted PDF ready for submission.
 - **Research before writing**: Run `/research-topic` before drafting sections
 - **Check early and often**: Run `/check-argument` after each section, not just at the end
 - **Find publications early**: Run `/find-publications` during revision, not after
+
+## Optional Checks
+
+The Markdown and spelling checks are optional. No command uses them. They need [Node.js](https://nodejs.org/) 18 or later:
+
+```bash
+npm install
+```
+
+The check commands are listed in [REFERENCE.md](REFERENCE.md#validation-commands).
 
 ## Troubleshooting
 

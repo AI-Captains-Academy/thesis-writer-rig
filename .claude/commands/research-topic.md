@@ -22,7 +22,7 @@ The Literature Researcher agent:
 1. Develops search strategy with key terms
 2. Searches academic databases and sources
 3. Evaluates sources with CRAAP test
-4. Selects 8-15 quality sources
+4. Selects 5-8 quality sources
 5. Identifies themes and gaps in literature
 
 ### Step 3: Generate Research Brief
@@ -71,6 +71,8 @@ Literature gaps: [list]
 Files updated:
   research/briefs/[slug].md    Research brief
   references/bibliography.md   Updated bibliography
+
+Open each source yourself before you cite it.
 
 What's next?
   /new-section [title]     Start writing with evidence

@@ -1,6 +1,6 @@
 # Contributing
 
-We welcome contributions to the Thesis Research Harness.
+We welcome contributions to the Thesis Writer harness.
 
 ## How to Contribute
 

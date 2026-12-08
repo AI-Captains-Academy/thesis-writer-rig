@@ -109,7 +109,7 @@ Other agents focus on craft (argument, writing, citations) and don't need web to
 
 | Agent | Role | Authority |
 |-------|------|-----------|
-| **Literature Researcher** | Find and verify academic sources | Domain |
+| **Literature Researcher** | Find academic sources and check their format | Domain |
 | **Publication Coordinator** | Match publications and prepare submissions | Domain |
 | **Project Coordinator** | Initialize projects, coordinate tasks | Workflow |
 
@@ -156,17 +156,6 @@ Within their domains, all agents have equal voice:
 - Each agent's expertise is respected
 - Cross-domain discussions welcome collaboration
 - Veto authority used sparingly and with justification
-
-## Agent Contributions to CI
-
-The CI pipeline validates work from specialized agents:
-
-| Agent | CI Responsibility |
-|-------|-------------------|
-| **Format Supervisor** | Citation format validation - APA, MLA, Chicago compliance |
-| **Academic Reviewer** | Academic integrity check - plagiarism, source verification |
-| **Publication Coordinator** | Export artifact verification - PDF, HTML generation |
-| **Argument Editor** | Consistency checks - logical flow, evidence tracking |
 
 ## See Also
 

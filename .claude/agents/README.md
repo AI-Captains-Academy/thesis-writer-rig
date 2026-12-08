@@ -1,6 +1,6 @@
 # Thesis Research Agents
 
-These agents are part of the **Thesis Research Harness** multi-agent system.
+These agents are part of the **Thesis Writer** multi-agent system.
 
 ## License
 

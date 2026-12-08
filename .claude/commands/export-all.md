@@ -16,7 +16,7 @@ Generate all output formats for the thesis in one pass: PDF, HTML, and clean Mar
 
 ### Step 2: Export All Formats
 
-Execute in sequence:
+The Publication Coordinator agent runs the exports in sequence:
 1. PDF export (via `/export-pdf` workflow)
 2. HTML export (via `/export-html` workflow)
 3. Markdown export (clean copy with metadata)

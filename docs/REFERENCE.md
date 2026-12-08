@@ -89,6 +89,7 @@
 
 ```
 thesis-[slug].md             Main thesis document
+research-direction.md        Thesis direction from /research-symposium
 research/                    Research notes and briefs
   ├── briefs/                Research briefs per topic
   └── notes/                 Working notes
@@ -98,13 +99,12 @@ exports/                     Generated outputs
   ├── pdf/                   PDF exports
   ├── html/                  HTML exports
   └── md/                    Markdown exports
-templates/                   Outline, abstract, brief templates
+templates/                   Outline and brief templates
 docs/                        Project documentation
 .claude/                     Claude Code harness
   ├── agents/                11 agent profiles
-  ├── commands/              16 command definitions
+  ├── commands/              17 command definitions
   ├── skills/                8 knowledge modules
-  ├── hooks/                 Hook configurations
   └── resources/patterns/    Pattern references
 .harness/                    Project configuration
   ├── project.json           Type, settings

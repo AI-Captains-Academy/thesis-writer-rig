@@ -15,12 +15,13 @@ Generate an HTML preview of the thesis for web-based reading and sharing.
 
 ### Step 2: Execute Export
 
+The Publication Coordinator agent runs the export.
+
 ```bash
 # Using pandoc
 pandoc thesis-[slug].md -o exports/html/[slug].html \
   --standalone \
-  --metadata title="[Thesis Title]" \
-  --css=exports/html/style.css
+  --metadata title="[Thesis Title]"
 ```
 
 ### Step 3: Verify Output
