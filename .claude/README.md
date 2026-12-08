@@ -9,7 +9,6 @@ This directory contains the multi-agent harness for Claude Code.
 ├── agents/          # 11 specialized agent profiles
 ├── commands/        # Slash command definitions
 ├── skills/          # Knowledge base modules (SKILL.md files)
-├── hooks/           # Hook configurations
 ├── resources/       # Patterns and reference materials
 └── README.md
 ```
@@ -33,7 +32,7 @@ The harness coordinates 11 specialized agents organized into four functional are
 - **Academic Reviewer** - Ensure academic integrity and rigor
 
 ### Publication & Delivery
-- **Literature Researcher** - Find and verify academic sources
+- **Literature Researcher** - Find academic sources and check their format
 - **Publication Coordinator** - Match publications and prepare submissions
 - **Project Coordinator** - Initialize projects and coordinate tasks
 
@@ -58,6 +57,27 @@ The harness coordinates 11 specialized agents organized into four functional are
 | `/export-html` | Generate HTML preview |
 | `/export-all` | Generate all formats |
 | `/stuck` | Get help when blocked |
+
+### Command Structure
+
+Each command uses **YAML frontmatter** for metadata:
+
+```markdown
+---
+description: Brief description of what the command does.
+---
+
+# /command-name
+
+Full documentation follows...
+```
+
+### Adding New Commands
+
+1. Create `command-name.md` in `.claude/commands/`
+2. Include YAML frontmatter with `description` field
+3. Use `# /command-name` as the first heading
+4. Document arguments, workflow, and success criteria
 
 ## Skills Library
 
@@ -90,6 +110,10 @@ Acting as the Literature Researcher, find sources on [subject]...
 ## Integration with Claude Code
 
 This harness works with Claude Code. The root `CLAUDE.md` file loads this harness configuration.
+
+## License
+
+**License:** MIT (see [/LICENSE](/LICENSE))
 
 ## See Also
 

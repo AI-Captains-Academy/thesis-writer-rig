@@ -8,7 +8,6 @@ Generate a formatted PDF from the thesis markdown file.
 
 ## Arguments
 - `[output]` - Optional: Output filename (default: auto-generated)
-- `[options]` - Optional: `draft`, `final`, `anonymous`
 
 ## Workflow
 
@@ -27,6 +26,8 @@ Determine settings:
 - Page numbers
 
 ### Step 3: Execute Export
+
+The Publication Coordinator agent runs the export.
 
 #### Using Pandoc (recommended for academic PDF)
 

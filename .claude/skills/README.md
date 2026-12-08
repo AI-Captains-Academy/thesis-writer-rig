@@ -1,6 +1,6 @@
 # Thesis Research Skills
 
-These skills are part of the **Thesis Research Harness** knowledge system.
+These skills are part of the **Thesis Writer** knowledge system.
 
 ## License
 

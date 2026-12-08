@@ -1,5 +1,4 @@
 {
-  "$schema": "https://example.com/schemas/project.v1.json",
   "projectType": "thesis",
   "name": "thesis-project",
   "version": "1.0.0",
@@ -10,25 +9,14 @@
     "language": "en"
   },
   "template": {
-    "upstream": "https://github.com/example/thesis-research-harness",
+    "upstream": "https://github.com/AI-Captains-Academy/thesis-writer-rig",
     "version": "1.0.0",
     "lastSync": null
   },
   "plugins": {
     "installed": [],
     "precedence": [],
-    "optional": [
-      {
-        "name": "journal-apa",
-        "source": "github.com/example/journal-plugins/apa",
-        "when": "thesis"
-      },
-      {
-        "name": "journal-mla",
-        "source": "github.com/example/journal-plugins/mla",
-        "when": "thesis"
-      }
-    ]
+    "optional": []
   },
   "protectedPaths": [
     "thesis-*.md",
@@ -40,7 +28,6 @@
   "syncPaths": [
     ".claude/**",
     "templates/**",
-    ".harness/**",
-    "scripts/**"
+    ".harness/**"
   ]
 }

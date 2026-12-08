@@ -191,14 +191,14 @@ Sincerely,
 - [ ] Co-author approval obtained
 ```
 
-### Version Naming Convention
+### File Naming Convention
 ```
-[Title]_v[Major].[Minor]_[YYYYMMDD].pdf
+[slug].[format]
 
 Example:
-Cognitive_Load_v1.0_20260626.pdf
-Cognitive_Load_v1.1_20260627.pdf
-Cognitive_Load_v2.0_20260715.pdf
+exports/pdf/cognitive-load.pdf
+exports/html/cognitive-load.html
+exports/md/cognitive-load.md
 ```
 
 ## Output Format

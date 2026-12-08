@@ -54,6 +54,8 @@ Source added to bibliography:
   [Author (Year)] - [short title]
   Formatted as: [citation style]
   Total sources: [X]
+
+Open each source yourself before you cite it.
 ```
 
 ## Success Criteria

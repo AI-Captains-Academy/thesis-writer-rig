@@ -51,8 +51,8 @@ Just type a number or describe what you have!
 2. Ask for research question (optional - can derive from subject)
 3. Ask for citation style preference (default: APA)
 4. Create complete workspace from template:
-   - Create `thesis-[slug].md` from template
-   - Create `references/bibliography.md` from template
+   - Create `thesis-[slug].md` from `templates/thesis-template.md`
+   - Create `references/bibliography.md` from `templates/bibliography-template.md`
    - Create `research/briefs/` directory
    - Create `research/notes/` directory
    - Initialize project structure
@@ -64,10 +64,10 @@ Display completion:
 Your workspace is ready!
 
 Created:
-  thesis-[slug].md        Your thesis document with structure
-  bibliography.md          Master bibliography (empty)
-  research/briefs/         Research briefs directory
-  research/notes/          Working notes directory
+  thesis-[slug].md             Your thesis document with structure
+  references/bibliography.md   Master bibliography (empty)
+  research/briefs/             Research briefs directory
+  research/notes/              Working notes directory
 
 What's next?
   /research-topic [subject]    Begin deep research
@@ -100,7 +100,7 @@ Found:
 
 Created:
   thesis-[slug].md - Ready for your first section
-  bibliography.md - Your sources organized
+  references/bibliography.md - Your sources organized
 
 Ready to start writing?
   /new-section [title]    Begin with your first section
@@ -139,12 +139,12 @@ Pick up where you left off:
 What would you like to work on?
 ```
 
-### Step 4: Silent Git Setup
+### Step 4: Git Setup
 
 For new projects:
-- Run `git init` silently (no output to user)
+- Tell the user that the workspace saves a first commit in this folder
+- Run `git init`
 - Create initial commit with message: "Initial thesis setup"
-- User never sees git commands
 
 ### Step 5: Confirm Next Steps
 
@@ -153,6 +153,6 @@ Always end with 2-3 clear options for what to do next.
 ## Success Criteria
 - [ ] User understands what the workspace does
 - [ ] Appropriate project structure created
-- [ ] Git initialized silently
+- [ ] Git initialized, and user told about the first commit
 - [ ] User knows their immediate next step
 - [ ] No technical jargon shown to user

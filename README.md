@@ -1,14 +1,10 @@
-# Thesis Research Harness
+# Thesis Writer
 
 <p align="center">
-  <a href="https://github.com/example/thesis-research-harness/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/example/thesis-research-harness?style=flat-square" alt="License">
-  </a>
-  <a href="https://github.com/example/thesis-research-harness/releases/latest">
-    <img src="https://img.shields.io/github/v/release/example/thesis-research-harness?include_prereleases&style=flat-square&color=blue" alt="Version">
-  </a>
   <img src="https://img.shields.io/badge/Claude_Code-Full_Support-blueviolet?style=flat-square&logo=anthropic" alt="Claude Code">
 </p>
+
+Built for a college-level thesis of 5 to 10 pages (1,250 to 3,000 words).
 
 ---
 
@@ -46,7 +42,7 @@ This harness gives you a complete academic research team:
 | **Section Writer** | Drafts individual sections with evidence integration |
 | **Argument Editor** | Catches logical fallacies and consistency issues |
 | **Format Supervisor** | Ensures proper citation format (must approve before finalization) |
-| **Literature Researcher** | Finds and verifies academic sources |
+| **Literature Researcher** | Finds academic sources and checks their format |
 | **Topic Analyst** | Breaks down subjects into research questions |
 | **Academic Reviewer** | Ensures academic integrity and rigor |
 | **Publication Coordinator** | Finds matching journals and prepares submissions |
@@ -81,24 +77,51 @@ This prevents the AI from making mistakes that would slip through a single-AI sy
 
 ---
 
+## Requirements
+
+- [Claude Code](https://code.claude.com/docs/en/setup) installed and configured
+- [Git](https://git-scm.com/downloads), to copy the harness
+- For PDF and HTML export only: [Pandoc](https://pandoc.org/installing.html). PDF export also needs a LaTeX engine with `xelatex`.
+
+---
+
 ## Quick Start
 
 > **Time to first success**: ~10 minutes
 
+Copy the harness and open it in Claude Code:
+
 ```bash
-# 1. Get the template
-git clone https://github.com/example/thesis-research-harness.git my-thesis
-cd my-thesis
-
-# 2. Install dependencies
-npm install
-
-# 3. Start Claude Code and begin researching!
+git clone https://github.com/AI-Captains-Academy/thesis-writer-rig.git
+cd thesis-writer-rig
 claude
-/start-thesis The impact of social media on adolescent cognitive development
 ```
 
-Your AI team is now active. All 11 agents, 8 skills, and 16 commands work out of the box. The Thesis Architect ensures argument structure. The Literature Researcher gathers sources. The Format Supervisor catches citation issues. They work together automatically.
+Then, inside Claude Code, type:
+
+```
+/start-thesis <your topic>
+```
+
+For example: `/start-thesis The impact of social media on adolescent cognitive development`
+
+Your AI team is now active. All 11 agents, 8 skills, and 17 commands work out of the box. The Thesis Architect ensures argument structure. The Literature Researcher gathers sources. The Format Supervisor catches citation issues. They work together automatically.
+
+The harness is built for a college-level thesis of 5 to 10 pages (1,250 to 3,000 words).
+
+`/start-thesis` saves a first commit in this folder. Your thesis, sources, and notes live in your copy, so keep that copy private: do not push it to a public repository.
+
+---
+
+## Optional Checks
+
+The Markdown and spelling checks are optional. No command uses them. They need [Node.js](https://nodejs.org/) 18 or later:
+
+```bash
+npm install
+```
+
+The check commands are listed in [docs/REFERENCE.md](docs/REFERENCE.md#validation-commands).
 
 ---
 
@@ -107,7 +130,7 @@ Your AI team is now active. All 11 agents, 8 skills, and 16 commands work out of
 | Feature | Description |
 |---------|-------------|
 | **11 Specialized Agents** | Each with clear responsibilities and authority |
-| **16 Commands** | `/start-thesis`, `/research-topic`, `/find-publications`, and more |
+| **17 Commands** | `/start-thesis`, `/research-topic`, `/find-publications`, and more |
 | **8 Knowledge Skills** | Citation formats, thesis structures, academic voice, argument tracking |
 | **Validation Stack** | Citation format, spelling, markdown checks |
 | **Export Formats** | PDF, HTML, Markdown |
@@ -121,7 +144,7 @@ Your AI team is now active. All 11 agents, 8 skills, and 16 commands work out of
 1. /start-thesis [subject]     → Set up project, define scope
 2. /research-symposium         → Multi-agent planning session
 3. /research-topic [subject]   → Deep literature research
-4. (Auto) Draft thesis         → Section-by-section writing
+4. /new-section [title]        → Add a section, then ask in plain words: "draft this section"
 5. /check-argument             → Validate logical flow
 6. /check-citations            → Verify citation format
 7. /find-publications          → Match with academic venues

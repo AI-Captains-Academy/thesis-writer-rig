@@ -1,7 +1,6 @@
 {
-  "$schema": "https://example.com/schemas/ai-harness.v1.json",
   "version": "1.0.0",
-  "description": "Thesis Research Harness - Unified capability definitions for multi-agent academic research",
+  "description": "Thesis Writer - Unified capability definitions for multi-agent academic research",
 
   "projectTypes": {
     "thesis": {
@@ -99,7 +98,7 @@
     },
     {
       "id": "literature-researcher",
-      "role": "Find and verify academic sources",
+      "role": "Find academic sources and check their format",
       "capabilities": ["research", "fact-checking", "source-gathering"],
       "projectTypes": ["thesis"]
     },
@@ -119,25 +118,22 @@
 
   "commands": {
     "prefix": "/",
-    "common": [
-      {"name": "help", "description": "Show available commands"},
-      {"name": "status", "description": "Show project status"}
-    ],
+    "common": [],
     "thesis": [
       {"name": "start-thesis", "args": "[subject]", "description": "Set up a new thesis project"},
       {"name": "research-topic", "args": "[subject]", "description": "Begin deep research on a subject"},
       {"name": "research-symposium", "args": null, "description": "Convene multi-agent research planning session"},
-      {"name": "research-question", "args": null, "description": "Refine the central research question"},
+      {"name": "research-question", "args": "[question]", "description": "Refine the central research question"},
       {"name": "new-section", "args": "[title]", "description": "Add a new thesis section"},
       {"name": "add-source", "args": "[citation]", "description": "Add a reference source"},
-      {"name": "abstract", "args": null, "description": "Generate or refine the abstract"},
-      {"name": "analyze-argument", "args": null, "description": "Analyze argument structure"},
-      {"name": "check-argument", "args": null, "description": "Check logical consistency"},
-      {"name": "check-citations", "args": null, "description": "Validate citation format"},
+      {"name": "abstract", "args": "[action]", "description": "Generate or refine the abstract"},
+      {"name": "analyze-argument", "args": "[scope]", "description": "Analyze argument structure"},
+      {"name": "check-argument", "args": "[scope]", "description": "Check logical consistency"},
+      {"name": "check-citations", "args": "[style]", "description": "Validate citation format"},
       {"name": "section-list", "args": null, "description": "List all sections"},
       {"name": "word-count", "args": null, "description": "Current word/page count"},
       {"name": "find-publications", "args": null, "description": "Find matching academic publications"},
-      {"name": "export-pdf", "args": null, "description": "Generate PDF"},
+      {"name": "export-pdf", "args": "[output]", "description": "Generate PDF"},
       {"name": "export-html", "args": null, "description": "Generate HTML preview"},
       {"name": "export-all", "args": null, "description": "Generate all formats"},
       {"name": "stuck", "args": null, "description": "Get help when blocked"}
@@ -150,10 +146,5 @@
     "references": "references/",
     "research": "research/",
     "exports": "exports/"
-  },
-
-  "validation": {
-    "preCommit": ["lint:md", "lint:spell"],
-    "prePush": ["validate"]
   }
 }

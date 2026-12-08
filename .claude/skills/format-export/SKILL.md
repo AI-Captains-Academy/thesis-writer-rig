@@ -58,9 +58,7 @@ pandoc thesis-[slug].md -o exports/pdf/[slug].pdf \
   -V geometry:margin=1in \
   -V fontsize=12pt \
   -V linestretch=2 \
-  -V mainfont="Times New Roman" \
-  --csl=apa.csl \
-  --bibliography=references/bibliography.bib
+  -V mainfont="Times New Roman"
 ```
 
 ### PDF Export Settings
@@ -88,6 +86,9 @@ pandoc thesis-[slug].md -o exports/html/[slug].html \
 ```
 
 #### With Custom CSS
+
+This recipe needs a stylesheet file. If `exports/html/academic.css` does not exist, save the Academic CSS Template below to it first. `--embed-resources` needs Pandoc 2.19 or later.
+
 ```bash
 pandoc thesis-[slug].md -o exports/html/[slug].html \
   --standalone \
@@ -95,7 +96,7 @@ pandoc thesis-[slug].md -o exports/html/[slug].html \
   --number-sections \
   --toc \
   --css=exports/html/academic.css \
-  --self-contained
+  --embed-resources
 ```
 
 ### Academic CSS Template
@@ -133,12 +134,11 @@ h3 { font-size: 12pt; }
 
 ### Clean Markdown Export
 ```bash
-# Create a clean copy without working notes
+# Create a clean copy
 cp thesis-[slug].md exports/md/[slug].md
-
-# Remove any working notes/comments
-sed -i '' '/^\[\[.*\]\]$/d' exports/md/[slug].md
 ```
+
+Then open `exports/md/[slug].md` and delete any working notes: whole lines wrapped in double square brackets, like `[[check this source]]`.
 
 ## Export Verification
 
@@ -187,8 +187,7 @@ sed -i '' '/^\[\[.*\]\]$/d' exports/md/[slug].md
 | Issue | Cause | Fix |
 |-------|-------|-----|
 | PDF won't generate | LaTeX not installed | Install texlive or use alternative engine |
-| Citations not formatted | No CSL file specified | Add `--csl=apa.csl` flag |
 | Page count wrong | Font/spacing settings | Check `-V fontsize` and `-V linestretch` |
 | Title page missing | No title metadata | Add `-V titlepage=true` |
 | Headings not numbered | Missing flag | Add `--number-sections` |
-| HTML no styling | No CSS specified | Add `--css` and `--self-contained` |
+| HTML no styling | No CSS specified | Add `--css` and `--embed-resources --standalone` |

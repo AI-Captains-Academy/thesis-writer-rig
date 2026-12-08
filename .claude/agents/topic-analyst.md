@@ -32,7 +32,7 @@ Break down research subjects into clear, actionable academic elements with testa
 
 ### Pattern Discovery (MANDATORY)
 Before any analysis:
-1. **Check patterns/**: Search for existing research patterns
+1. **Check .claude/resources/patterns/**: Search for existing research patterns
 2. **Review existing research**: Examine current research notes for context
 3. **Check templates/**: Look for applicable templates
 
